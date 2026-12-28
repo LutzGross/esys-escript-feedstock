@@ -21,6 +21,9 @@ source:
         # KeyError when USERNAME is missing, as in the environment SCons runs
         # the build's sanity check with. Upstream in escript master.
         - 0003-run-escript-without-username.patch
+        # run-escript (python launcher, used on Windows): accept two-digit
+        # python minor versions in the version check. Upstream in escript master.
+        - 0004-run-escript-python-version.patch
 build:
     number: 0
 requirements:
