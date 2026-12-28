@@ -53,7 +53,11 @@ call scons -j%CPU_COUNT% ^
     pythonlibpath="%PREFIX%\libs" ^
     pythonincpath="%LIBRARY_INC%" ^
     build_full
-if errorlevel 1 exit /b 1
+set SCONS_RC=%ERRORLEVEL%
+echo ===== DIAG scons exit code %SCONS_RC%
+"%PYTHON%" "%RECIPE_DIR%\diag_dll.py"
+:: debug branch: always stop here
+exit /b 1
 
 xcopy /E /I /Y "%PREFIX%\esys" "%SP_DIR%\esys"
 if errorlevel 1 exit /b 1
