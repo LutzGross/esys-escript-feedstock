@@ -17,6 +17,10 @@ source:
         # which cannot load escriptcpp.pyd's DLLs from the host env).
         # Upstream in escript master; carried here until the next escript release.
         - 0002-windows-run-escript-python.patch
+        # run-escript (python launcher, used on Windows): do not fail with
+        # KeyError when USERNAME is missing, as in the environment SCons runs
+        # the build's sanity check with. Upstream in escript master.
+        - 0003-run-escript-without-username.patch
 build:
     number: 0
 requirements:
