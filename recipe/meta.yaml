@@ -12,6 +12,11 @@ source:
         # (conda-forge/boost-feedstock#266). Upstream in escript master;
         # carried here until the next escript release.
         - 0001-osx-python-dynamic-lookup.patch
+        # Windows: run-escript.cmd runs the python escript was built with, not
+        # the first python on PATH (in conda-build the build env's python,
+        # which cannot load escriptcpp.pyd's DLLs from the host env).
+        # Upstream in escript master; carried here until the next escript release.
+        - 0002-windows-run-escript-python.patch
 build:
     number: 0
 requirements:
