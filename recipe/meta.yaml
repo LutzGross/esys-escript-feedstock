@@ -68,7 +68,10 @@ test:
     source_files:
         - scripts/release_sanity.py
     commands:
-        - run-escript -c
+        - run-escript -c  # [not win]
+        # run-escript is a .cmd file on Windows: without "call" it ends the
+        # test script, and the commands below are silently skipped.
+        - call run-escript -c  # [win]
         # Run with the plain interpreter (not run-escript): guards the design
         # goal that bare `import esys` works without run-escript setting
         # LD_LIBRARY_PATH/PYTHONPATH (relies on RPATH + site-packages).
