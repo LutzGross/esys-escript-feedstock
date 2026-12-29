@@ -1,0 +1,31 @@
+From 42f1e63e7ff2e08187f88114d6f824eb098f8f27 Mon Sep 17 00:00:00 2001
+From: Lutz Gross <lutz.gross@gmail.com>
+Date: Mon, 28 Dec 2026 22:12:04 +1000
+Subject: [PATCH] run-escript (python launcher): accept python versions like
+ 3.11
+
+The check that python matches the version escript was built with only accepted
+one-digit minor versions, so the windows launcher failed with AttributeError
+for python >= 3.10.
+
+Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
+---
+ run_escript_py.in | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/run_escript_py.in b/run_escript_py.in
+index f8030fcdb..1db3b5657 100644
+--- a/run_escript_py.in
++++ b/run_escript_py.in
+@@ -398,7 +398,7 @@ def main():
+         # Check to see if the python version we were compiled with matches the
+         # one of PYTHON_CMD.
+         compfull = get_buildvar('python_version')
+-        m = re.search('^(?P<major>[^.])[.](?P<minor>[^.])[.].*$', compfull)
++        m = re.search('^(?P<major>[^.]+)[.](?P<minor>[^.]+)[.].*$', compfull)
+         compmajor = m.group('major')
+         compversion = compmajor+'.'+m.group('minor')
+         if PYTHON_CMD == 'python': # if people have customised the command they
+-- 
+2.53.0
+

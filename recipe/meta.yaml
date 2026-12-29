@@ -12,6 +12,18 @@ source:
         # (conda-forge/boost-feedstock#266). Upstream in escript master;
         # carried here until the next escript release.
         - 0001-osx-python-dynamic-lookup.patch
+        # Windows: run-escript.cmd runs the python escript was built with, not
+        # the first python on PATH (in conda-build the build env's python,
+        # which cannot load escriptcpp.pyd's DLLs from the host env).
+        # Upstream in escript master; carried here until the next escript release.
+        - 0002-windows-run-escript-python.patch
+        # run-escript (python launcher, used on Windows): do not fail with
+        # KeyError when USERNAME is missing, as in the environment SCons runs
+        # the build's sanity check with. Upstream in escript master.
+        - 0003-run-escript-without-username.patch
+        # run-escript (python launcher, used on Windows): accept two-digit
+        # python minor versions in the version check. Upstream in escript master.
+        - 0004-run-escript-python-version.patch
 build:
     number: 0
 requirements:
@@ -56,7 +68,10 @@ test:
     source_files:
         - scripts/release_sanity.py
     commands:
-        - run-escript -c
+        - run-escript -c  # [not win]
+        # run-escript is a .cmd file on Windows: without "call" it ends the
+        # test script, and the commands below are silently skipped.
+        - call run-escript -c  # [win]
         # Run with the plain interpreter (not run-escript): guards the design
         # goal that bare `import esys` works without run-escript setting
         # LD_LIBRARY_PATH/PYTHONPATH (relies on RPATH + site-packages).

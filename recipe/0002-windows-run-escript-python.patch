@@ -1,0 +1,35 @@
+From 2fda6152478a563ee0050e9cf9c53c2aeb99f093 Mon Sep 17 00:00:00 2001
+From: Lutz Gross <lutz.gross@gmail.com>
+Date: Mon, 28 Dec 2026 21:59:40 +1000
+Subject: [PATCH] windows: run-escript.cmd runs the python escript was built
+ with
+
+The launcher ran the first python on PATH. In a conda build that is the
+build environment's python, which (python >= 3.8) searches DLLs only in its
+own environment and fails to load escriptcpp.pyd.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ site_scons/site_init.py | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
+
+diff --git a/site_scons/site_init.py b/site_scons/site_init.py
+index 9f7e359fb..fdf673c1b 100644
+--- a/site_scons/site_init.py
++++ b/site_scons/site_init.py
+@@ -142,7 +142,11 @@ def write_launcher(env):
+                 # Use %~dp0 (directory of this .cmd file) so the path works
+                 # regardless of where escript is installed, and quote it to
+                 # handle installation paths that contain spaces.
+-                cmdfile.write('python "%~dp0run-escript.py" %*\n')
++                # Run the python escript was built with (as the posix launcher
++                # does via buildvars), not the first python on PATH: python
++                # >= 3.8 searches DLLs only in its own environment, so another
++                # interpreter cannot load escript's extension modules.
++                cmdfile.write('"%s" "%%~dp0run-escript.py" %%*\n' % env['pythoncmd'])
+             with open(launchscript+'.py', 'w') as cmdfile:
+                 cmdfile.write('import esys.escript.run_escript\n')
+                 cmdfile.write('esys.escript.run_escript.main()')
+-- 
+2.53.0
+
